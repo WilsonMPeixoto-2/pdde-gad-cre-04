@@ -186,6 +186,9 @@ export const PDDEChecklist = () => {
   ];
 
   const pendingCount = items.filter(i => !i.checked).length;
+  const summaryLabel = copiedKey === "pending-summary"
+    ? "Resumo copiado"
+    : `Copiar resumo do que falta (${pendingCount} ${pendingCount === 1 ? "item" : "itens"})`;
 
   return (
     <div className="section-card">
@@ -261,17 +264,15 @@ export const PDDEChecklist = () => {
           <button
             onClick={generateSummary}
             className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-blue-300 bg-blue-50 px-4 py-3 text-sm font-semibold text-blue-800 transition-colors hover:border-blue-500 hover:bg-blue-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 dark:border-blue-800 dark:bg-blue-950/25 dark:text-sky-300"
-            aria-label={`Copiar resumo dos ${pendingCount} itens pendentes`}
+            aria-label={`${summaryLabel} — copiar resumo dos ${pendingCount} itens pendentes`}
           >
             <Copy className="w-4 h-4" aria-hidden="true" />
-            {copiedKey === "pending-summary"
-              ? "Resumo copiado"
-              : `Copiar resumo do que falta (${pendingCount} ${pendingCount === 1 ? "item" : "itens"})`}
+            {summaryLabel}
           </button>
           <button
             onClick={downloadSummary}
             className="flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-foreground transition-colors hover:border-blue-400 hover:text-blue-800 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-950 dark:hover:border-sky-600 dark:hover:text-sky-300"
-            aria-label="Baixar resumo dos itens pendentes"
+            aria-label="Baixar lista — resumo dos itens pendentes"
           >
             <Download className="w-4 h-4" aria-hidden="true" />
             Baixar lista

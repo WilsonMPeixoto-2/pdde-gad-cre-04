@@ -100,18 +100,18 @@ export const externalResources = {
     whyItMatters: "Ajuda a distinguir execução, registro e análise em sistemas federais diferentes.",
     userWhenToUse: "Consulte quando houver dúvida sobre o que deve estar no BB Gestão Ágil e como isso dialoga com o processo local.",
   }),
-  bbGestaoAgilHub: {
-    id: "bbGestaoAgilHub",
-    title: "BB Gestão Ágil",
-    shortLabel: "BB Gestão Ágil",
-    description: "Página oficial do FNDE com manual e orientações da ferramenta.",
-    href: "https://www.gov.br/fnde/pt-br/acesso-a-informacao/acoes-e-programas/programas/pdde/media-pdde/area-para-gestores/bb-gestao-agil",
+  bbGestaoAgilManual: {
+    id: "bbGestaoAgilManual",
+    title: "Manual BB Gestão Ágil (2024)",
+    shortLabel: "Manual BB Gestão Ágil (2024)",
+    description: "Manual do FNDE elaborado em 2024 para orientar o uso da ferramenta, com recorte histórico.",
+    href: "https://www.gov.br/fnde/pt-br/acesso-a-informacao/acoes-e-programas/programas/pdde/media-pdde/area-para-gestores/bb-gestao-agil/GuiaBBGestogil.pdf/@@display-file/file",
     category: "sistema",
     issuingBody: "FNDE",
-    appliesTo: "Página central da solução BB Gestão Ágil.",
-    whyItMatters: "Reúne materiais oficiais úteis para entender o ambiente federal aplicável ao exercício.",
-    userWhenToUse: "Use quando precisar localizar manual, orientação operacional ou acesso ao hub oficial do sistema.",
-    lastVerifiedText: "Verificado em 02 de julho de 2026",
+    appliesTo: "Orientação operacional histórica; conferir a vigência e o exercício antes de aplicar.",
+    whyItMatters: "Permite consultar diretamente o manual oficial mesmo quando a antiga central está inacessível.",
+    userWhenToUse: "Consulte para compreender a ferramenta; o manual não substitui as normas vigentes nem as orientações do exercício.",
+    lastVerifiedText: "Acesso ao PDF verificado em 26 de dezembro de 2026",
   },
   pddeResolucoes: {
     id: "pddeResolucoes",
@@ -195,7 +195,7 @@ export const officialReferenceIds: ExternalResourceId[] = [
   "comunicado47_2024",
   "bbGestaoAgilFaq",
   "comunicado01_2026",
-  "bbGestaoAgilHub",
+  "bbGestaoAgilManual",
   "pddeResolucoes",
 ];
 
@@ -205,7 +205,7 @@ export const referenceGovernanceIds: ExternalResourceId[] = [
   "comunicado47_2024",
   "comunicado01_2026",
   "bbGestaoAgilFaq",
-  "bbGestaoAgilHub",
+  "bbGestaoAgilManual",
   "pddeResolucoes",
   "decreto8539_2015",
   "decretoProcessoRio_47769_2020",
@@ -214,3 +214,32 @@ export const referenceGovernanceIds: ExternalResourceId[] = [
 ];
 
 export const externalResourceList = Object.values(externalResources);
+
+/** Referência de proveniência, não um link ativo oferecido como disponível ao leitor. */
+export interface HistoricalExternalResource {
+  id: string;
+  title: string;
+  href: string;
+  issuingBody: string;
+  accessState: "restricted";
+  observedHttpStatus: 401;
+  lastObservedAt: string;
+  historicalRole: string;
+  associatedResourceIds: readonly ExternalResourceId[];
+}
+
+export const historicalExternalResources = {
+  bbGestaoAgilHub: {
+    id: "bbGestaoAgilHub",
+    title: "Central histórica do BB Gestão Ágil no FNDE",
+    href: "https://www.gov.br/fnde/pt-br/acesso-a-informacao/acoes-e-programas/programas/pdde/media-pdde/area-para-gestores/bb-gestao-agil",
+    issuingBody: "FNDE",
+    accessState: "restricted",
+    observedHttpStatus: 401,
+    lastObservedAt: "2026-12-26",
+    historicalRole: "Central anteriormente indicada pelo FNDE para materiais de apoio e normativos. A consulta pública retornou conteúdo restrito. Não há confirmação de transferência da central para outro endereço.",
+    associatedResourceIds: ["bbGestaoAgilManual", "bbGestaoAgilFaq", "pddeResolucoes"],
+  },
+} as const satisfies Record<string, HistoricalExternalResource>;
+
+export const historicalExternalResourceList = Object.values(historicalExternalResources);

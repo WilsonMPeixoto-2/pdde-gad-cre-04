@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { ApplicabilityMatrix } from "@/components/legal/ApplicabilityMatrix";
 import { SectionLead } from "@/components/visual/SectionLead";
+import { externalResources, historicalExternalResources } from "@/lib/externalResources";
 import { localOperationalRules } from "@/lib/localOperationalRules";
 import { normativeSources, type NormativeSourceId } from "@/lib/normativeSources";
 
@@ -92,6 +93,32 @@ export const SectionAnexo = () => (
           <SourceCard key={sourceId} sourceId={sourceId} level="federal" />
         ))}
       </div>
+      <aside className="mt-5 rounded-xl border border-amber-400 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-950/25" aria-labelledby="bb-gestao-agil-access-title">
+        <h4 id="bb-gestao-agil-access-title" className="text-base font-bold text-foreground">
+          BB Gestão Ágil: acesso aos materiais oficiais
+        </h4>
+        <p className="mt-2 text-sm leading-6 text-slate-700 dark:text-slate-300">
+          A antiga central do FNDE apresentou acesso restrito na consulta de {historicalExternalResources.bbGestaoAgilHub.lastObservedAt.split("-").reverse().join("/")}. Não há confirmação de novo endereço equivalente. O manual de 2024 tem recorte histórico; consulte também o FAQ acima e as normas aplicáveis ao exercício. Esses materiais não substituem a central nem comprovam vigência normativa por si sós.
+        </p>
+        <ul className="mt-3 space-y-2 text-sm font-semibold">
+          {(["bbGestaoAgilManual", "pddeResolucoes"] as const).map((resourceId) => {
+            const resource = externalResources[resourceId];
+            return (
+              <li key={resourceId}>
+                <a href={resource.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-sm text-blue-800 underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring dark:text-sky-300">
+                  {resource.title}
+                  <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        <details className="mt-3 text-sm leading-6 text-slate-700 dark:text-slate-300">
+          <summary className="cursor-pointer rounded-sm font-semibold focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">Endereço histórico (acesso restrito)</summary>
+          <p className="mt-2">{historicalExternalResources.bbGestaoAgilHub.historicalRole}</p>
+          <p className="mt-2 break-all">{historicalExternalResources.bbGestaoAgilHub.href}</p>
+        </details>
+      </aside>
     </section>
 
     <section className="section-card" aria-labelledby="municipal-sources-title">

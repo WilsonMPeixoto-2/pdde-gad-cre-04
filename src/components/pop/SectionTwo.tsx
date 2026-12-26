@@ -130,7 +130,7 @@ export const SectionTwo = () => (
                 index < 2 ? "xl:border-b-0" : "",
                 index < 3 ? "xl:border-r" : "xl:border-r-0",
               ].join(" ")}
-              aria-label={`Ir para ${item.number}: ${item.title}`}
+              aria-label={`Ir para ${item.number} ${item.title} ${item.description}`}
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-blue-300 bg-blue-100 text-blue-800 dark:border-blue-800 dark:bg-blue-950/40 dark:text-sky-300">
                 <Icon className="h-4.5 w-4.5" aria-hidden="true" />
@@ -138,10 +138,10 @@ export const SectionTwo = () => (
               <span className="min-w-0">
                 <span className="block text-xs font-bold uppercase tracking-[0.12em] text-blue-800 dark:text-sky-300">
                   {item.number}
-                </span>
+                </span>{" "}
                 <span className="mt-1 block text-sm font-bold leading-5 text-foreground">
                   {item.title}
-                </span>
+                </span>{" "}
                 <span className="mt-1.5 block text-sm leading-6 text-slate-700 dark:text-slate-300">
                   {item.description}
                 </span>

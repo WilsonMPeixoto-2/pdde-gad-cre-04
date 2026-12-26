@@ -172,7 +172,7 @@ export const PopSidebar = ({ activeSection, onSectionClick, isOpen, onClose }: P
                           ? "border-sky-400/25 bg-sky-400/[0.09] text-white"
                           : "border-transparent text-white/72 hover:border-white/10 hover:bg-white/[0.045] hover:text-white",
                       )}
-                      aria-label={`Ir para seção ${section.number}: ${section.title}${isRead ? " (lida)" : ""}`}
+                      aria-label={`Ir para seção ${section.number}: ${section.title}${section.shortTitle !== section.title ? ` — ${section.number} ${section.shortTitle}` : ""}${isRead ? " (lida)" : ""}`}
                       aria-current={isActive ? "page" : undefined}
                       data-reading-progress={Math.round(sectionProgress * 100)}
                       data-read={isRead ? "true" : "false"}
@@ -189,7 +189,7 @@ export const PopSidebar = ({ activeSection, onSectionClick, isOpen, onClose }: P
                         aria-hidden="true"
                       >
                         {isRead && !isActive ? <CheckCircle2 className="h-3.5 w-3.5" /> : section.number}
-                      </span>
+                      </span>{" "}
 
                       <section.icon
                         className={cn(

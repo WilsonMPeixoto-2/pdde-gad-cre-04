@@ -1,11 +1,12 @@
 import { access, stat } from "node:fs/promises";
 import path from "node:path";
-import { externalResourceList, externalResources, referenceGovernanceIds } from "../src/lib/externalResources.ts";
+import { externalResourceList, externalResources, historicalExternalResourceList, referenceGovernanceIds } from "../src/lib/externalResources.ts";
 import { pdfAssetManifest } from "../src/generated/pdfManifest.ts";
 import { GUIDE_ANCHORS, guideSectionIds } from "../src/lib/guideContent.ts";
 import { pddeModels } from "../src/lib/pddeModels.ts";
 import { PROJECT_BRANDING } from "../src/lib/projectBranding.ts";
 import { searchIndex } from "../src/lib/searchIndex.ts";
+import { auditHistoricalReferenceMetadata, auditHistoricalReferenceStatus } from "./audit-historical-references.ts";
 
 const httpTimeoutMs = 20000;
 const externalLinkRetryAttempts = 3;
@@ -169,6 +170,24 @@ const ensureExternalLinksRespond = async () => {
   return findings;
 };
 
+const ensureHistoricalReferencesRemainAccurate = async () => {
+  const findings = auditHistoricalReferenceMetadata(historicalExternalResourceList, externalResourceList);
+  if (findings.length > 0) return findings;
+
+  for (const record of historicalExternalResourceList) {
+    try {
+      const status = await fetchStatusWithRetry(record.href);
+      const finding = auditHistoricalReferenceStatus(record, status);
+      if (finding) findings.push(finding);
+      else console.log(`Referência histórica auditada: ${record.title} (HTTP ${status}, acesso restrito; não publicada como link ativo).`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      findings.push(`Não foi possível verificar o estado da referência histórica: ${record.title} (${message})`);
+    }
+  }
+  return findings;
+};
+
 const main = async () => {
   const findings = [
     ...(await ensureBrandAssetsExist()),
@@ -176,6 +195,7 @@ const main = async () => {
     ...ensureAnchorsStayAligned(),
     ...ensureReferenceGovernanceMetadata(),
     ...(await ensureExternalLinksRespond()),
+    ...(await ensureHistoricalReferencesRemainAccurate()),
   ];
 
   if (findings.length === 0) {

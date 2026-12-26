@@ -77,7 +77,7 @@ export const PopHeader = ({ isPreparingPrint = false, onPrint, onOpenMenu }: Pop
                     size="sm"
                     onClick={openSearch}
                     className={darkActionClass}
-                    aria-label="Abrir busca global (Ctrl+K)"
+                    aria-label="Buscar — abrir busca global (Ctrl+K)"
                   >
                     <Search className="text-sky-300" aria-hidden="true" />
                     Buscar
@@ -112,7 +112,7 @@ export const PopHeader = ({ isPreparingPrint = false, onPrint, onOpenMenu }: Pop
                 onClick={onPrint}
                 disabled={isPreparingPrint}
                 className={darkActionClass}
-                aria-label={isPreparingPrint ? "Preparando o guia completo para impressão" : "Imprimir ou salvar em PDF"}
+                aria-label={isPreparingPrint ? "Preparando o guia completo para impressão" : "PDF — imprimir ou salvar em PDF"}
               >
                 <Printer className="text-sky-300" aria-hidden="true" />
                 {isPreparingPrint ? "Preparando" : "PDF"}

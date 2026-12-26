@@ -59,7 +59,7 @@ export const SectionDivider = forwardRef<HTMLDivElement, SectionDividerProps>(
                 </div>
               </div>
 
-              <Button type="button" variant="outline" size="sm" onClick={() => void handleCopySectionLink()} className="no-print shrink-0 self-start" aria-label={`Copiar link da seção ${number}: ${title}`}>
+              <Button type="button" variant="outline" size="sm" onClick={() => void handleCopySectionLink()} className="no-print shrink-0 self-start" aria-label={`${copiedValue === sectionId ? "Link copiado" : "Compartilhar"} — copiar link da seção ${number}: ${title}`}>
                 {copiedValue === sectionId ? <><Check className="text-success" aria-hidden="true" />Link copiado</> : <><Link2 aria-hidden="true" />Compartilhar</>}
               </Button>
             </div>
